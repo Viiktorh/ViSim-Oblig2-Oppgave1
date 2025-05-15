@@ -40,6 +40,7 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
 
     //Trophy 1
     Trophies* mTrophy = new Trophies(assetPath + "cylinder.obj");
+    mTrophy->setName("Trophy");
     mObjects.push_back(mTrophy);
     mTrophy->rotate(90,1,0,0);
     mTrophy->setDrawType(2);
@@ -47,6 +48,7 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
 
     //Trophy 2
     mTrophy = new Trophies(assetPath + "cylinder.obj");
+    mTrophy->setName("Trophy");
     mObjects.push_back(mTrophy);
     mTrophy->rotate(90,1,0,0);
     mTrophy->setDrawType(2);
@@ -54,6 +56,7 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
 
     //Trophy 3
     mTrophy = new Trophies(assetPath + "cylinder.obj");
+    mTrophy->setName("Trophy");
     mObjects.push_back(mTrophy);
     mTrophy->rotate(90,1,0,0);
     mTrophy->setDrawType(2);
@@ -61,6 +64,7 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
 
     //Trophy 4
     mTrophy = new Trophies(assetPath + "cylinder.obj");
+    mTrophy->setName("Trophy");
     mObjects.push_back(mTrophy);
     mTrophy->rotate(90,1,0,0);
     mTrophy->setDrawType(2);
@@ -68,6 +72,7 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
     //mObjects.push_back(new ObjMesh(assetPath + "suzanne.obj"));
 
     mBullet = new bullet();
+    mBullet->setName("Bullet");
     mBullet->enabled=false;
     mObjects.push_back(mBullet);
     mBullet->setDrawType(2);
@@ -1242,10 +1247,55 @@ void Renderer::shootBullet()
         mBullet->enabled = true;
         mBullet->setPosition(mPlayer->getPosition().x(),mPlayer->getPosition().y(),mPlayer->getPosition().z());
         bCanShoot = true; //Should be set to false, and a timer/collision detection sets it to true
-        reloadBullet();
+        //reloadBullet();
     }
     else return;
+}
+
+void Renderer::CheckCollision()
+{
+    for (int i = 0; i < mObjects.size(); i++)
+    {
+        for (int j = 0; j < mObjects.size(); j++)
+        {
+            if (mObjects[i] == mObjects[j] || mObjects[j]->enabled == false)
+            {
+                continue;
+            }
+            // Collision detection
 
 
+            float x1 = mObjects[i]->getMatrix().column(3).x() + .2; // first
+            float x2 = mObjects[i]->getMatrix().column(3).x() - .2;
+            float y1 = mObjects[i]->getMatrix().column(3).y() + .2;
+            float y2 = mObjects[i]->getMatrix().column(3).y() - .2;
+            float z1 = mObjects[i]->getMatrix().column(3).z() + .2;
+            float z2 = mObjects[i]->getMatrix().column(3).z() - .2;
 
+            float x1_ = mObjects[j]->getMatrix().column(3).x() - .2; // other
+            float x2_ = mObjects[j]->getMatrix().column(3).x() + .2;
+            float y1_ = mObjects[j]->getMatrix().column(3).y() - .2;
+            float y2_ = mObjects[j]->getMatrix().column(3).y() + .2;
+            float z1_ = mObjects[j]->getMatrix().column(3).z() - .2;
+            float z2_ = mObjects[j]->getMatrix().column(3).z() + .2;
+
+            if (
+                x1 > x1_ &&
+                x2 < x2_ &&
+                y1 > y1_ &&
+                y2 < y2_ &&
+                z1 > z1_ &&
+                z2 < z2_
+                )
+            {
+                //Pick up pickups and disable drawing of them.
+
+                if(mObjects[i]->getName()=="Bullet" && mObjects[j]->getName() == "Trophy")
+                {
+                    mObjects[j]->setDrawType(1);
+                }
+
+            }
+        }
+    }
 }

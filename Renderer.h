@@ -115,6 +115,8 @@ private:
     bullet* mBullet = nullptr;
     class VulkanWindow* mVulkanWindow{ nullptr };
 
+    void CheckCollision();
+
     bool bCanShoot = true;
     void shootBullet();
     void reloadBullet();
