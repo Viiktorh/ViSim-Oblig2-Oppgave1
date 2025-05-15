@@ -8,6 +8,7 @@
 #include "VisualObject.h"
 #include "Utilities.h"
 #include "player.h"
+#include "trophies.h"
 
 class Renderer : public QVulkanWindowRenderer
 {
@@ -109,6 +110,7 @@ private:
 
     Camera mCamera;
     Player* mPlayer = nullptr;
+    Trophies* mTrophy = nullptr;
     class VulkanWindow* mVulkanWindow{ nullptr };
 
 	VkCommandBuffer beginTransientCommandBuffer();

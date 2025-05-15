@@ -36,6 +36,9 @@ public:
     QVector3D getPosition();
     void setPosition(float x, float y, float z);
 
+    bool enabled = true;
+    bool enableDraw = true;
+
 private:
 
     int drawType{ 0 }; // 0 = fill, 1 = line, 2 = colored normals

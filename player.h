@@ -13,11 +13,9 @@ public:
     Player(const std::string &filename);
 
     void loadMesh(const std::string& filename);
-    void rotate(float t, float x, float y, float z);
     void moveForward(float delta);
     void moveRight(float delta);
     void update();
-    void setPosition(const QVector3D& position);
     QVector3D mPosition{ 0.f, 0.f, 0.f };
     bool bHasLost = false;
 

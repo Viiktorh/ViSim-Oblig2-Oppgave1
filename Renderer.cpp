@@ -38,7 +38,33 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
     mPlayer->setDrawType(2);
     mObjects.push_back(mPlayer);
 
+    //Trophy 1
+    Trophies* mTrophy = new Trophies(assetPath + "cylinder.obj");
+    mObjects.push_back(mTrophy);
+    mTrophy->rotate(90,1,0,0);
+    mTrophy->setDrawType(2);
+    mTrophy->setPosition(1,4.5,0.5);
 
+    //Trophy 2
+    mTrophy = new Trophies(assetPath + "cylinder.obj");
+    mObjects.push_back(mTrophy);
+    mTrophy->rotate(90,1,0,0);
+    mTrophy->setDrawType(2);
+    mTrophy->setPosition(2,4.5,0.5);
+
+    //Trophy 3
+    mTrophy = new Trophies(assetPath + "cylinder.obj");
+    mObjects.push_back(mTrophy);
+    mTrophy->rotate(90,1,0,0);
+    mTrophy->setDrawType(2);
+    mTrophy->setPosition(3,4.5,0.5);
+
+    //Trophy 4
+    mTrophy = new Trophies(assetPath + "cylinder.obj");
+    mObjects.push_back(mTrophy);
+    mTrophy->rotate(90,1,0,0);
+    mTrophy->setDrawType(2);
+    mTrophy->setPosition(4,4.5,0.5);
     //mObjects.push_back(new ObjMesh(assetPath + "suzanne.obj"));
 
 

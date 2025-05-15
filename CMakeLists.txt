@@ -23,6 +23,9 @@ qt_add_executable(QtVulkanApp
     HeightMap.h HeightMap.cpp
     ObjMesh.h ObjMesh.cpp
     player.h player.cpp
+    trophies.h trophies.cpp
+
+
 )
 # Define the shader files
 set(SHADER_FILES
