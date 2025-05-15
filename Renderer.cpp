@@ -77,6 +77,13 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
     mObjects.push_back(mBullet);
     mBullet->setDrawType(2);
 
+    mNPC = new NPC();
+    mNPC->setName("NPC");
+    mObjects.push_back(mNPC);
+    mNPC->setDrawType(2);
+    mNPC->setLeftLimit(0);
+    mNPC->setRightLimit(5);
+    mNPC->setPosition(1,3,0.5);
 
 
     // **************************************
@@ -356,6 +363,7 @@ void Renderer::startNextFrame()
     //Has to be done each frame to get smooth movement
     mVulkanWindow->handleInput();
     mBullet->update();
+    mNPC->update();
     mCamera.update();               //input can have moved the camera
 
     CheckCollision();
@@ -1297,7 +1305,10 @@ void Renderer::CheckCollision()
                     mObjects[j]->setDrawType(1);
                     mObjects[i]->enableDraw = false;
                     qDebug("Collision!");
-
+                }
+                if(mObjects[i]->getName()=="Bullet" && mObjects[j]->getName() == "NPC")
+                {
+                    mObjects[i]->enabled = false;
                 }
 
             }

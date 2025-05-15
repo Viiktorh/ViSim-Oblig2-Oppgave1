@@ -25,6 +25,7 @@ qt_add_executable(QtVulkanApp
     player.h player.cpp
     trophies.h trophies.cpp
     bullet.h bullet.cpp
+    npc.h npc.cpp
 
 
 )

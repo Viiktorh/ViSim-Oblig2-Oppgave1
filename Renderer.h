@@ -8,6 +8,7 @@
 #include "VisualObject.h"
 #include "Utilities.h"
 #include "bullet.h"
+#include "npc.h"
 #include "player.h"
 #include "trophies.h"
 
@@ -113,6 +114,7 @@ private:
     Player* mPlayer = nullptr;
     Trophies* mTrophy = nullptr;
     bullet* mBullet = nullptr;
+    NPC* mNPC = nullptr;
     class VulkanWindow* mVulkanWindow{ nullptr };
 
     void CheckCollision();
