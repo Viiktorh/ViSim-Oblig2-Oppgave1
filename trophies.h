@@ -9,6 +9,8 @@ class Trophies : public Player
 public:
     Trophies();
     Trophies(const std::string &filename);
+
+    bool bIsHit = false;
 };
 
 #endif // TROPHIES_H

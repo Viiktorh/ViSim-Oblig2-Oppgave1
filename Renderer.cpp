@@ -368,6 +368,23 @@ void Renderer::startNextFrame()
 
     CheckCollision();
 
+    trophiesHit=0;
+    for (auto& obj : mObjects)
+    {
+        if (obj->getName() == "Trophy")
+        {
+            if (static_cast<Trophies*>(obj)->bIsHit == true)
+            {
+                trophiesHit += 1;
+            }
+        }
+    }
+    if (trophiesHit >= 4 && mPlayer->bHasWon == false)
+        {
+            mPlayer->bHasWon = true;
+        qDebug("Shot %d bullets and took _____ Time", timesShotBullet);
+        }
+
     VkCommandBuffer commandBuffer = mWindow->currentCommandBuffer();
 
 	setRenderPassParameters(commandBuffer);
@@ -1252,14 +1269,14 @@ void Renderer::destroyTexture(TextureHandle& textureHandle)
 
 void Renderer::shootBullet()
 {
-    if(bCanShoot == true)
+    if(bCanShoot == true && mPlayer->bHasWon == false)
     {
         mBullet->enabled = true; mBullet->enableDraw = true;
         mBullet->setPosition(mPlayer->getPosition().x(),mPlayer->getPosition().y(),mPlayer->getPosition().z());
         bCanShoot = true; //Should be set to false, and a timer/collision detection sets it to true
         //reloadBullet();
+        timesShotBullet += 1;
     }
-    else return;
 }
 
 void Renderer::CheckCollision()
@@ -1300,14 +1317,18 @@ void Renderer::CheckCollision()
             {
                 //Pick up pickups and disable drawing of them.
 
+                //Check for bullet collision with trophy
                 if(mObjects[i]->getName()=="Bullet" && mObjects[j]->getName() == "Trophy")
                 {
                     mObjects[j]->setDrawType(1);
-                    mObjects[i]->enableDraw = false;
-                    qDebug("Collision!");
+                    static_cast<Trophies*>(mObjects[j])->bIsHit = true; // This needs to be set to false with a timer somewhere.
+                    // disable bullet
+                    mObjects[i]->enabled = false;
                 }
+                //Check for bullet collision with NPC
                 if(mObjects[i]->getName()=="Bullet" && mObjects[j]->getName() == "NPC")
                 {
+                    //disable bullet
                     mObjects[i]->enabled = false;
                 }
 

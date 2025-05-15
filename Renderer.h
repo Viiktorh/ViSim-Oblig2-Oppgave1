@@ -114,6 +114,8 @@ private:
     Player* mPlayer = nullptr;
     Trophies* mTrophy = nullptr;
     bullet* mBullet = nullptr;
+    int timesShotBullet = 0;
+    int trophiesHit = 0;
     NPC* mNPC = nullptr;
     class VulkanWindow* mVulkanWindow{ nullptr };
 

@@ -110,8 +110,11 @@ void VulkanWindow::keyPressEvent(QKeyEvent *event)
     }
     if(event->key() == Qt::Key_Space)
     {
-        mInput.SPACE = true;
+        if (mPlayer != nullptr && dynamic_cast<Renderer*>(mRenderer)->bCanShoot == true)
+            dynamic_cast<Renderer*>(mRenderer)->shootBullet();
     }
+    //if (mInput.SPACE && mPlayer != nullptr && dynamic_cast<Renderer*>(mRenderer)->bCanShoot == true)
+    //    dynamic_cast<Renderer*>(mRenderer)->shootBullet();
 }
 
 void VulkanWindow::keyReleaseEvent(QKeyEvent *event)
@@ -246,7 +249,4 @@ void VulkanWindow::handleInput()
         mPlayer->moveRight(-0.02);
     if (mInput.A && mPlayer != nullptr)
         mPlayer->moveRight(0.02);
-
-    if (mInput.SPACE && mPlayer != nullptr && dynamic_cast<Renderer*>(mRenderer)->bCanShoot == true)
-        dynamic_cast<Renderer*>(mRenderer)->shootBullet();
 }
