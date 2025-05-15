@@ -11,7 +11,7 @@ bullet::bullet() : VisualObject()
 
 void bullet::update()
 {
-    if(enabled == true)
+    if(enabled && enableDraw == true)
     {
         mMatrix.translate(0,.2,0);
     }

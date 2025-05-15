@@ -358,6 +358,8 @@ void Renderer::startNextFrame()
     mBullet->update();
     mCamera.update();               //input can have moved the camera
 
+    CheckCollision();
+
     VkCommandBuffer commandBuffer = mWindow->currentCommandBuffer();
 
 	setRenderPassParameters(commandBuffer);
@@ -1244,7 +1246,7 @@ void Renderer::shootBullet()
 {
     if(bCanShoot == true)
     {
-        mBullet->enabled = true;
+        mBullet->enabled = true; mBullet->enableDraw = true;
         mBullet->setPosition(mPlayer->getPosition().x(),mPlayer->getPosition().y(),mPlayer->getPosition().z());
         bCanShoot = true; //Should be set to false, and a timer/collision detection sets it to true
         //reloadBullet();
@@ -1293,6 +1295,9 @@ void Renderer::CheckCollision()
                 if(mObjects[i]->getName()=="Bullet" && mObjects[j]->getName() == "Trophy")
                 {
                     mObjects[j]->setDrawType(1);
+                    mObjects[i]->enableDraw = false;
+                    qDebug("Collision!");
+
                 }
 
             }
