@@ -17,12 +17,15 @@ public:
     void moveRight(float delta);
     void update();
     QVector3D mPosition{ 0.f, 0.f, 0.f };
-    bool bHasLost = false;
+    bool bHasWon = false;
+
+
 
 private:
 
     QVector3D mForward{ 0.f, 0.f, -1.f};
     QVector3D mRight {1.f, 0.f, 0.f,};
+
 
 
     float mSpeed{ 0.f }; //Player will move by this speed

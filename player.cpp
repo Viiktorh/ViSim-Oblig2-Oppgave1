@@ -154,6 +154,7 @@ Player::Player(const std::string &filename) : VisualObject()
 
     qDebug() << filename.c_str() << " successfully loaded";
 
+
     return;
 }
 void Player::loadMesh(const std::string& filename)
@@ -163,9 +164,10 @@ void Player::loadMesh(const std::string& filename)
 
 void Player::moveRight(float delta)
 {
-    if (bHasLost == true)
+    if (bHasWon == true)
     {
         return;
     }
     mMatrix.translate(-delta, 0, 0);
 }
+

@@ -7,6 +7,7 @@
 #include "Camera.h"
 #include "VisualObject.h"
 #include "Utilities.h"
+#include "bullet.h"
 #include "player.h"
 #include "trophies.h"
 
@@ -111,7 +112,12 @@ private:
     Camera mCamera;
     Player* mPlayer = nullptr;
     Trophies* mTrophy = nullptr;
+    bullet* mBullet = nullptr;
     class VulkanWindow* mVulkanWindow{ nullptr };
+
+    bool bCanShoot = true;
+    void shootBullet();
+    void reloadBullet();
 
 	VkCommandBuffer beginTransientCommandBuffer();
 	void endTransientCommandBuffer(VkCommandBuffer commandBuffer);

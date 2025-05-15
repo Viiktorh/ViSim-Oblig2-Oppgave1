@@ -243,7 +243,10 @@ void VulkanWindow::handleInput()
     }
 
     if (mInput.D && mPlayer != nullptr)
-        mPlayer->moveRight(-mCameraSpeed);
+        mPlayer->moveRight(-0.02);
     if (mInput.A && mPlayer != nullptr)
-        mPlayer->moveRight(mCameraSpeed);
+        mPlayer->moveRight(0.02);
+
+    if (mInput.SPACE && mPlayer != nullptr && dynamic_cast<Renderer*>(mRenderer)->bCanShoot == true)
+        dynamic_cast<Renderer*>(mRenderer)->shootBullet();
 }

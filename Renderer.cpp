@@ -9,6 +9,7 @@
 #include "HeightMap.h"
 #include "stb_image.h"
 #include "objmesh.h"
+#include <chrono>
 
 /*** Renderer class ***/
 Renderer::Renderer(QVulkanWindow *w, bool msaa)
@@ -31,12 +32,11 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
     mObjects.at(0)->scale(10);
     mObjects.at(0)->setDrawType(0);
 
-
-
     mPlayer = new Player(assetPath + "suzanne.obj");
     mPlayer->setName("Player");
     mPlayer->setDrawType(2);
     mObjects.push_back(mPlayer);
+    mPlayer->setPosition(0,0,0.5);
 
     //Trophy 1
     Trophies* mTrophy = new Trophies(assetPath + "cylinder.obj");
@@ -67,6 +67,11 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
     mTrophy->setPosition(4,4.5,0.5);
     //mObjects.push_back(new ObjMesh(assetPath + "suzanne.obj"));
 
+    mBullet = new bullet();
+    mBullet->enabled=false;
+    mObjects.push_back(mBullet);
+    mBullet->setDrawType(2);
+
 
 
     // **************************************
@@ -76,7 +81,7 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
         mMap.insert(std::pair<std::string, VisualObject*>{(*it)->getName(),*it});
 
 	//Inital position of the camera
-    mCamera.setPosition(QVector3D(-0.5, -0.5, -8));
+    mCamera.setPosition(QVector3D(-2.5, -2, -15));
 
     //Need access to our VulkanWindow so making a convenience pointer
     mVulkanWindow = dynamic_cast<VulkanWindow*>(w);
@@ -345,6 +350,7 @@ void Renderer::startNextFrame()
     //Handeling input from keyboard and mouse is done in VulkanWindow
     //Has to be done each frame to get smooth movement
     mVulkanWindow->handleInput();
+    mBullet->update();
     mCamera.update();               //input can have moved the camera
 
     VkCommandBuffer commandBuffer = mWindow->currentCommandBuffer();
@@ -361,6 +367,11 @@ void Renderer::startNextFrame()
     /********************************* Our draw call!: *********************************/
     for (std::vector<VisualObject*>::iterator it=mObjects.begin(); it!=mObjects.end(); it++)
     {
+        if ((*it)->enabled == false || ((*it)->enableDraw == false))
+        {
+            continue;
+        }
+
         //Draw type
 		if ((*it)->getDrawType() == 0)
 			mDeviceFunctions->vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, mPipeline1);
@@ -903,6 +914,8 @@ uint32_t Renderer::findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags req
     return 0;
 }
 
+
+
 // Function to create a command buffer that is short lived and not a part of the Rendering command
 VkCommandBuffer Renderer::beginTransientCommandBuffer()
 {
@@ -1220,4 +1233,19 @@ void Renderer::destroyTexture(TextureHandle& textureHandle)
 	mDeviceFunctions->vkDestroyImageView(mWindow->device(), textureHandle.mImageView, nullptr);
     mDeviceFunctions->vkDestroyImage(mWindow->device(), textureHandle.mImage, nullptr);
 	mDeviceFunctions->vkFreeMemory(mWindow->device(), textureHandle.mTextureMemory, nullptr);
+}
+
+void Renderer::shootBullet()
+{
+    if(bCanShoot == true)
+    {
+        mBullet->enabled = true;
+        mBullet->setPosition(mPlayer->getPosition().x(),mPlayer->getPosition().y(),mPlayer->getPosition().z());
+        bCanShoot = true; //Should be set to false, and a timer/collision detection sets it to true
+        reloadBullet();
+    }
+    else return;
+
+
+
 }
