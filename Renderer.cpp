@@ -8,7 +8,7 @@
 #include "TriangleSurface.h"
 #include "HeightMap.h"
 #include "stb_image.h"
-#include "ObjMesh.h"
+#include "objmesh.h"
 
 /*** Renderer class ***/
 Renderer::Renderer(QVulkanWindow *w, bool msaa)
@@ -29,6 +29,15 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
 
     mObjects.push_back(new TriangleSurface);
     mObjects.at(0)->scale(10);
+    mObjects.at(0)->setDrawType(0);
+
+
+
+    mPlayer = new Player(assetPath + "suzanne.obj");
+    mPlayer->setName("Player");
+    mPlayer->setDrawType(2);
+    mObjects.push_back(mPlayer);
+
 
     //mObjects.push_back(new ObjMesh(assetPath + "suzanne.obj"));
 
@@ -260,6 +269,14 @@ void Renderer::initResources()
     if (result != VK_SUCCESS)
         qFatal("Failed to create graphics pipeline: %d", result);
 
+    mPipeline2 = mPipeline1;                       // reusing most of the settings from the second pipeline
+    inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;   // draw triangles
+    rasterization.polygonMode = VK_POLYGON_MODE_FILL;           // VK_POLYGON_MODE_LINE will make a wireframe; VK_POLYGON_MODE_FILL
+    pipelineInfo.pStages = shaderStagesC;
+    result = mDeviceFunctions->vkCreateGraphicsPipelines(logicalDevice, mPipelineCache, 1, &pipelineInfo, nullptr, &mPipeline2);
+    if (result != VK_SUCCESS)
+        qFatal("Failed to create graphics pipeline: %d", result);
+
 
 	// Destroying the shader modules, we won't need them anymore after the pipeline is created
     if (vertShaderModule)
@@ -321,8 +338,10 @@ void Renderer::startNextFrame()
         //Draw type
 		if ((*it)->getDrawType() == 0)
 			mDeviceFunctions->vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, mPipeline1);
-		else
+        else if ((*it)->getDrawType() == 1)
 			mDeviceFunctions->vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, mColorMaterial.pipeline);
+        else if ((*it)->getDrawType() == 2)
+            mDeviceFunctions->vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, mPipeline2);
 
         QMatrix4x4 mvp = mCamera.projectionMatrix() * mCamera.viewMatrix() * (*it)->getMatrix();
         setModelMatrix((*it)->getMatrix()); //mvp);

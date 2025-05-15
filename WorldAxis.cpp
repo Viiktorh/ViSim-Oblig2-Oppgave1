@@ -2,7 +2,7 @@
 
 WorldAxis::WorldAxis()
 {
-	drawType = 1; // 0 = fill, 1 = line
+    setDrawType(1); // 0 = fill, 1 = line
 
 	mVertices.push_back(Vertex{ -100.f, 0.f, 0.f,       1.f, 0.f, 0.f,    0.f, 0.f }); //x-axis
     mVertices.push_back(Vertex{ 100.f, 0.f, 0.f,     1.f, 0.f, 0.f,    0.f, 0.f });

@@ -7,6 +7,7 @@
 #include "Camera.h"
 #include "VisualObject.h"
 #include "Utilities.h"
+#include "player.h"
 
 class Renderer : public QVulkanWindowRenderer
 {
@@ -72,6 +73,7 @@ protected:
     VkPipelineCache mPipelineCache{ VK_NULL_HANDLE };
     VkPipelineLayout mPipelineLayout{ VK_NULL_HANDLE };
     VkPipeline mPipeline1{ VK_NULL_HANDLE };
+    VkPipeline mPipeline2{ VK_NULL_HANDLE };
 
     VkQueue mGraphicsQueue{ VK_NULL_HANDLE };
 
@@ -106,6 +108,7 @@ private:
 	uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags requiredProperties);
 
     Camera mCamera;
+    Player* mPlayer = nullptr;
     class VulkanWindow* mVulkanWindow{ nullptr };
 
 	VkCommandBuffer beginTransientCommandBuffer();

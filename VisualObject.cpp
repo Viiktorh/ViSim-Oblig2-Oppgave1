@@ -20,6 +20,11 @@ void VisualObject::rotate(float t, float x, float y, float z)
     mMatrix.rotate(t, x, y, z);
 }
 
+void VisualObject::setDrawType(int type)
+{
+    drawType = type;
+}
+
 QVector3D VisualObject::getPosition()
 {
     float x = mMatrix(0, 3); // Position in the x-axis

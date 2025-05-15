@@ -14,6 +14,7 @@ QVulkanWindowRenderer* VulkanWindow::createRenderer()
     //Camera is made when the renderer is made, so we know it is valid now
 //We set values on the camera a lot from this class, so it is convenient to have a pointer to it
     mCamera = &dynamic_cast<Renderer*>(mRenderer)->mCamera;
+    mPlayer = dynamic_cast<Renderer*>(mRenderer)->mPlayer;
 
     return mRenderer;
 }
@@ -240,4 +241,9 @@ void VulkanWindow::handleInput()
         if (mInput.E)
             mCamera->updateHeigth(-mCameraSpeed);
     }
+
+    if (mInput.D && mPlayer != nullptr)
+        mPlayer->moveRight(-mCameraSpeed);
+    if (mInput.A && mPlayer != nullptr)
+        mPlayer->moveRight(mCameraSpeed);
 }

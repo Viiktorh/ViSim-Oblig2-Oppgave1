@@ -4,6 +4,7 @@
 #include <QVulkanWindow>
 #include "VisualObject.h"
 #include "Input.h"
+#include "Player.h"
 
 /*The QVulkanWindow subclass reimplements the factory function QVulkanWindow::createRenderer().
 This returns a new instance of the QVulkanWindowRenderer subclass.
@@ -50,6 +51,7 @@ private:
     int mMouseYlast{0};
 
     class Camera* mCamera{ nullptr };
+    Player* mPlayer;
 };
 
 #endif // VULKANWINDOW_H

@@ -32,8 +32,13 @@ public:
 	inline std::vector<Vertex> getVertices() const { return mVertices; }
 	inline std::vector<uint32_t> getIndices() const { return mIndices; }
 
+    void setDrawType(int type);
     QVector3D getPosition();
     void setPosition(float x, float y, float z);
+
+private:
+
+    int drawType{ 0 }; // 0 = fill, 1 = line, 2 = colored normals
 
 protected:
     std::vector<Vertex> mVertices;
@@ -44,8 +49,6 @@ protected:
 	BufferHandle mVertexBuffer;
 	BufferHandle mIndexBuffer;
     //VkPrimitiveTopology mTopology{ VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST }; //not used
-
-    int drawType{ 0 }; // 0 = fill, 1 = line
 };
 
 #endif // VISUALOBJECT_H

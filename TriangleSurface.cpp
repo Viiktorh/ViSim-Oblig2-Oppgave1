@@ -25,6 +25,7 @@ TriangleSurface::TriangleSurface() : VisualObject()
     //Temporary scale and positioning
     mMatrix.scale(0.5f);
     mMatrix.translate(0.5f, 0.1f, 0.1f);
+    setDrawType(0);
 }
 
 TriangleSurface::TriangleSurface(const std::string &filename)
