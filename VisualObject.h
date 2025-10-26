@@ -38,10 +38,11 @@ public:
 
     bool enabled = true;
     bool enableDraw = true;
+    int drawType{ 0 }; // 0 = fill, 1 = line, 2 = colored normals
 
 private:
 
-    int drawType{ 0 }; // 0 = fill, 1 = line, 2 = colored normals
+
 
 protected:
     std::vector<Vertex> mVertices;

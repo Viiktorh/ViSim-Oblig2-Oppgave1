@@ -28,9 +28,12 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
     }
 
 
-    mObjects.push_back(new TriangleSurface);
-    mObjects.at(0)->scale(10);
-    mObjects.at(0)->setDrawType(0);
+    //mObjects.push_back(new TriangleSurface("C:\\Users\\Viikt\\OneDrive\\Desktop\\Studier\\Semester 4\\3D Programmering\\ExamCode\\ExamCode\\Assets\\lasdata40.txt"));
+    mObjects.push_back(new ObjMesh("C:\\Users\\Viikt\\OneDrive\\Desktop\\Studier\\Semester 4\\3D Programmering\\ExamCode\\ExamCode\\Assets\\lasdata40.obj"));
+    mObjects.at(0)->scale(0.1);
+    mObjects.at(0)->setDrawType(2);
+    mObjects.at(0)->setPosition(0, 0, 0);
+    mObjects.at(0)->rotate(90, 1, 0, 0);
 
     mPlayer = new Player(assetPath + "suzanne.obj");
     mPlayer->setName("Player");
@@ -38,52 +41,9 @@ Renderer::Renderer(QVulkanWindow *w, bool msaa)
     mObjects.push_back(mPlayer);
     mPlayer->setPosition(0,0,0.5);
 
-    //Trophy 1
-    Trophies* mTrophy = new Trophies(assetPath + "cylinder.obj");
-    mTrophy->setName("Trophy");
-    mObjects.push_back(mTrophy);
-    mTrophy->rotate(90,1,0,0);
-    mTrophy->setDrawType(2);
-    mTrophy->setPosition(1,4.5,0.5);
+    mObjects.push_back(new WorldAxis);
 
-    //Trophy 2
-    mTrophy = new Trophies(assetPath + "cylinder.obj");
-    mTrophy->setName("Trophy");
-    mObjects.push_back(mTrophy);
-    mTrophy->rotate(90,1,0,0);
-    mTrophy->setDrawType(2);
-    mTrophy->setPosition(2,4.5,0.5);
 
-    //Trophy 3
-    mTrophy = new Trophies(assetPath + "cylinder.obj");
-    mTrophy->setName("Trophy");
-    mObjects.push_back(mTrophy);
-    mTrophy->rotate(90,1,0,0);
-    mTrophy->setDrawType(2);
-    mTrophy->setPosition(3,4.5,0.5);
-
-    //Trophy 4
-    mTrophy = new Trophies(assetPath + "cylinder.obj");
-    mTrophy->setName("Trophy");
-    mObjects.push_back(mTrophy);
-    mTrophy->rotate(90,1,0,0);
-    mTrophy->setDrawType(2);
-    mTrophy->setPosition(4,4.5,0.5);
-    //mObjects.push_back(new ObjMesh(assetPath + "suzanne.obj"));
-
-    mBullet = new bullet();
-    mBullet->setName("Bullet");
-    mBullet->enabled=false;
-    mObjects.push_back(mBullet);
-    mBullet->setDrawType(2);
-
-    mNPC = new NPC();
-    mNPC->setName("NPC");
-    mObjects.push_back(mNPC);
-    mNPC->setDrawType(2);
-    mNPC->setLeftLimit(0);
-    mNPC->setRightLimit(5);
-    mNPC->setPosition(1,3,0.5);
 
 
     // **************************************
@@ -246,7 +206,7 @@ void Renderer::initResources()
 	// **** Input Assembly **** - describes how primitives are assembled in the Graphics pipeline
     VkPipelineInputAssemblyStateCreateInfo inputAssembly{};
     inputAssembly.sType = VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO;
-	inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;       //Draw triangles
+    inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_POINT_LIST;       //Draw triangles
 	inputAssembly.primitiveRestartEnable = VK_FALSE;                    //Allow strips to be connected, not used in TriangleList
     pipelineInfo.pInputAssemblyState = &inputAssembly;
 
@@ -313,7 +273,7 @@ void Renderer::initResources()
         qFatal("Failed to create graphics pipeline: %d", result);
 
     mPipeline2 = mPipeline1;                       // reusing most of the settings from the second pipeline
-    inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;   // draw triangles
+    inputAssembly.topology = VK_PRIMITIVE_TOPOLOGY_POINT_LIST;   // draw triangles
     rasterization.polygonMode = VK_POLYGON_MODE_FILL;           // VK_POLYGON_MODE_LINE will make a wireframe; VK_POLYGON_MODE_FILL
     pipelineInfo.pStages = shaderStagesC;
     result = mDeviceFunctions->vkCreateGraphicsPipelines(logicalDevice, mPipelineCache, 1, &pipelineInfo, nullptr, &mPipeline2);
@@ -362,8 +322,6 @@ void Renderer::startNextFrame()
     //Handeling input from keyboard and mouse is done in VulkanWindow
     //Has to be done each frame to get smooth movement
     mVulkanWindow->handleInput();
-    mBullet->update();
-    mNPC->update();
     mCamera.update();               //input can have moved the camera
 
     CheckCollision();
