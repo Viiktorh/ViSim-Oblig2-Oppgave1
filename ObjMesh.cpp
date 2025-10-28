@@ -163,7 +163,9 @@ bool ObjMesh::readObjFile(const std::string& filename)
 
         for (const auto& v : tempVertecies)
         {
-            Vertex vert(v, QVector3D(0, 0, 1), QVector2D(0, 0)); // fake normal + UV
+            Vertex vert(v,
+                        QVector3D(0, v.distanceToPlane(QVector3D(0,0,0), QVector3D(0,0,-1))/20, v.distanceToPlane(QVector3D(0,0,0), QVector3D(0,0,-1))/20),
+                        QVector2D(0, 0)); // fake normal + UV
             mVertices.push_back(vert);
             mIndices.push_back(temp_index++);
         }
