@@ -3,6 +3,7 @@ project(QtVulkanApp LANGUAGES CXX)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 
+
 qt_standard_project_setup()
 
 qt_add_executable(QtVulkanApp
@@ -26,6 +27,7 @@ qt_add_executable(QtVulkanApp
     trophies.h trophies.cpp
     bullet.h bullet.cpp
     npc.h npc.cpp
+    terrain.h terrain.cpp
 
 
 )

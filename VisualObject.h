@@ -5,6 +5,7 @@
 #include <vector>
 #include "Vertex.h"
 #include "Utilities.h"
+#include "glm/gtc/matrix_transform.hpp"
 
 class VisualObject
 {
